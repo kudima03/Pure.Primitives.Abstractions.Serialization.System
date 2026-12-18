@@ -12,7 +12,7 @@ public sealed class DateConverter : JsonConverter<IDate>
         JsonSerializerOptions options
     )
     {
-        return new Primitives.Date.Date(DateOnly.FromDateTime(reader.GetDateTime()));
+        return new Primitives.Date.Date(new IsoDate(reader.GetString()!).Value);
     }
 
     public override void Write(
@@ -21,12 +21,6 @@ public sealed class DateConverter : JsonConverter<IDate>
         JsonSerializerOptions options
     )
     {
-        writer.WriteStringValue(
-            new DateOnly(
-                value.Year.NumberValue,
-                value.Month.NumberValue,
-                value.Day.NumberValue
-            ).ToString()
-        );
+        writer.WriteStringValue(new IsoDate(value).Text);
     }
 }
