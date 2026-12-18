@@ -1,3 +1,4 @@
+using System.Buffers.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Double = Pure.Primitives.Number.Double;
@@ -12,7 +13,12 @@ public sealed class DoubleConverter : JsonConverter<Number.INumber<double>>
         JsonSerializerOptions options
     )
     {
-        return new Double(reader.GetDouble());
+        return new Double(
+            new QuotedNumber<double>(options.NumberHandling).Read(
+                ref reader,
+                Utf8Parser.TryParse
+            ) ?? reader.GetDouble()
+        );
     }
 
     public override void Write(
@@ -21,6 +27,11 @@ public sealed class DoubleConverter : JsonConverter<Number.INumber<double>>
         JsonSerializerOptions options
     )
     {
-        writer.WriteNumberValue(value.NumberValue);
+        double number = value.NumberValue;
+
+        if (!new QuotedNumber<double>(options.NumberHandling).TryWrite(writer, number))
+        {
+            writer.WriteNumberValue(number);
+        }
     }
 }

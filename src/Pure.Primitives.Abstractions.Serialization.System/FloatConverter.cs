@@ -1,3 +1,4 @@
+using System.Buffers.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Pure.Primitives.Number;
@@ -12,7 +13,12 @@ public sealed class FloatConverter : JsonConverter<Number.INumber<float>>
         JsonSerializerOptions options
     )
     {
-        return new Float(reader.GetSingle());
+        return new Float(
+            new QuotedNumber<float>(options.NumberHandling).Read(
+                ref reader,
+                Utf8Parser.TryParse
+            ) ?? reader.GetSingle()
+        );
     }
 
     public override void Write(
@@ -21,6 +27,11 @@ public sealed class FloatConverter : JsonConverter<Number.INumber<float>>
         JsonSerializerOptions options
     )
     {
-        writer.WriteNumberValue(value.NumberValue);
+        float number = value.NumberValue;
+
+        if (!new QuotedNumber<float>(options.NumberHandling).TryWrite(writer, number))
+        {
+            writer.WriteNumberValue(number);
+        }
     }
 }
