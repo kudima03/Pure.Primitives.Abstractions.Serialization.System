@@ -12,7 +12,12 @@ public sealed class GuidConverter : JsonConverter<IGuid>
         JsonSerializerOptions options
     )
     {
-        return new Primitives.Guid.Guid(global::System.Guid.Parse(reader.GetString()!));
+        return global::System.Guid.TryParse(
+            reader.GetString(),
+            out global::System.Guid guid
+        )
+            ? new Primitives.Guid.Guid(guid)
+            : throw new JsonException();
     }
 
     public override void Write(
