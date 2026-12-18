@@ -1,3 +1,4 @@
+using System.Buffers.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Decimal = Pure.Primitives.Number.Decimal;
@@ -12,7 +13,12 @@ public sealed class DecimalConverter : JsonConverter<Number.INumber<decimal>>
         JsonSerializerOptions options
     )
     {
-        return new Decimal(reader.GetDecimal());
+        return new Decimal(
+            new QuotedNumber<decimal>(options.NumberHandling).Read(
+                ref reader,
+                Utf8Parser.TryParse
+            ) ?? reader.GetDecimal()
+        );
     }
 
     public override void Write(
@@ -21,6 +27,11 @@ public sealed class DecimalConverter : JsonConverter<Number.INumber<decimal>>
         JsonSerializerOptions options
     )
     {
-        writer.WriteNumberValue(value.NumberValue);
+        decimal number = value.NumberValue;
+
+        if (!new QuotedNumber<decimal>(options.NumberHandling).TryWrite(writer, number))
+        {
+            writer.WriteNumberValue(number);
+        }
     }
 }

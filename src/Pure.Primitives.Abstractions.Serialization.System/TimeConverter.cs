@@ -12,7 +12,7 @@ public sealed class TimeConverter : JsonConverter<ITime>
         JsonSerializerOptions options
     )
     {
-        return new Primitives.Time.Time(TimeOnly.Parse(reader.GetString()!));
+        return new IsoTime(reader.GetString()!).Value;
     }
 
     public override void Write(
@@ -21,14 +21,6 @@ public sealed class TimeConverter : JsonConverter<ITime>
         JsonSerializerOptions options
     )
     {
-        writer.WriteStringValue(
-            new TimeOnly(
-                value.Hour.NumberValue,
-                value.Minute.NumberValue,
-                value.Second.NumberValue,
-                value.Millisecond.NumberValue,
-                value.Microsecond.NumberValue
-            ).ToString()
-        );
+        writer.WriteStringValue(new IsoTime(value).Text);
     }
 }

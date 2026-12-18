@@ -28,10 +28,34 @@
 | `DoubleConverter` | `INumber<double>` | JSON number |
 | `DecimalConverter` | `INumber<decimal>` | JSON number |
 | `GuidConverter` | `IGuid` | JSON string (UUID format) |
-| `DateConverter` | `IDate` | JSON string (date format) |
-| `TimeConverter` | `ITime` | JSON string (time format) |
-| `DateTimeConverter` | `IDateTime` | JSON string (date-time format) |
-| `DayOfWeekConverter` | `IDayOfWeek` | JSON number |
+| `DateConverter` | `IDate` | JSON string, `yyyy-MM-dd` |
+| `TimeConverter` | `ITime` | JSON string, `HH:mm:ss[.fraction]` |
+| `DateTimeConverter` | `IDateTime` | JSON string, `yyyy-MM-ddTHH:mm:ss[.fraction]Z` |
+| `DayOfWeekConverter` | `IDayOfWeek` | JSON string: `"Monday"`, `"Tuesday"`, `"Wednesday"`, `"Thursday"`, `"Friday"`, `"Saturday"` or `"Sunday"` |
+
+A value that does not match its representation gives a `JsonException`.
+
+### Date and time
+
+The text never depends on the culture or the time zone of the process.
+
+- **`IDateTime` is a UTC instant.** It is always written with `Z`. On read, an offset is converted to UTC (`2026-07-22T10:00:00+03:00` becomes `2026-07-22T07:00:00Z`), and a value without an offset is taken as UTC. The time part is required. A conversion that leaves the range 0001-01-01 to 9999-12-31 is rejected.
+- **`IDate`** is a date only. A value with a time part is rejected.
+- **`ITime`** has no offset. `Z` and offsets are rejected, because a time without a date cannot be converted.
+- **The fraction** has 1 to 9 digits, so nanoseconds survive a round trip. It is written only when it is not zero, without trailing zeros. More than 9 digits are rejected.
+- Seconds may be omitted on read: `10:30` is `10:30:00`.
+
+### Number handling
+
+All numeric converters follow `JsonSerializerOptions.NumberHandling` like the built-in ones:
+
+| Flag | Effect |
+|------|--------|
+| `AllowReadingFromString` | Reads `"42"` as well as `42`. `JsonSerializerDefaults.Web` turns this flag on. |
+| `WriteAsString` | Writes `"42"` |
+| `AllowNamedFloatingPointLiterals` | Reads and writes `"NaN"`, `"Infinity"` and `"-Infinity"` for `INumber<float>` and `INumber<double>` |
+
+Only the options count. `System.Text.Json` does not pass the `[JsonNumberHandling]` attribute to custom converters: on a property of type `INumber<T>` it throws `InvalidOperationException`, and on a class it has no effect on such properties.
 
 ## Dependencies
 

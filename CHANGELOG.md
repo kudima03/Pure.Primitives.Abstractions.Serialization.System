@@ -6,6 +6,26 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+- All numeric converters now follow `JsonSerializerOptions.NumberHandling` (`AllowReadingFromString`, `WriteAsString` and `AllowNamedFloatingPointLiterals`) like the built-in converters. The strict default is unchanged. `JsonSerializerDefaults.Web` allows reading from strings, so with these options `"42"` is now accepted for `INumber<int>`.
+
+### Changed
+- **Breaking:** `IDateTime` is now a UTC instant, written as `yyyy-MM-ddTHH:mm:ss[.fraction]Z`. On read, an offset is converted to UTC instead of the server's time zone, and a value without an offset is taken as UTC. A value without a time part is rejected.
+- **Breaking:** `IDate` is now written and read as `yyyy-MM-dd` only. A value with a time part is rejected.
+- **Breaking:** `ITime` is now written as `HH:mm:ss[.fraction]`. On read, hours, minutes and seconds need two digits each, seconds may be omitted, and `24:00`, AM/PM and offsets are rejected.
+- **Breaking:** more than 9 fraction digits in a time are rejected instead of being rounded or cut off.
+- Updated the `Pure.Primitives` dependency from 3.8.0 to 4.0.0.
+
+### Fixed
+- Dates and times no longer depend on the culture or the time zone of the process, and can always be read back.
+- `ITime` and `IDateTime` no longer lose seconds and fractions. Nanoseconds survive a round trip.
+- A malformed `IGuid` or `ITime` value now gives a `JsonException` instead of a `FormatException`.
+- The README now describes `IDayOfWeek` as a JSON string with the English day name, as the converter has always written it.
+
+---
+
 ## [0.1.0-preview.0.3.0] — 2026-11-11
 
 ### Added
