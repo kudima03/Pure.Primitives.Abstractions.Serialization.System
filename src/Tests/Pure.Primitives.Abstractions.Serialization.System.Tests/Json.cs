@@ -41,6 +41,16 @@ internal sealed record Json
         return InCulture(culture, () => Value<T>(json));
     }
 
+    public string Text<T>(T value, string culture, string timeZone)
+    {
+        return InTimeZone(timeZone, () => Text(value, culture));
+    }
+
+    public T Value<T>(string json, string culture, string timeZone)
+    {
+        return InTimeZone(timeZone, () => Value<T>(json, culture));
+    }
+
     private static T InCulture<T>(string culture, Func<T> action)
     {
         CultureInfo previous = CultureInfo.CurrentCulture;
@@ -53,6 +63,24 @@ internal sealed record Json
         finally
         {
             CultureInfo.CurrentCulture = previous;
+        }
+    }
+
+    // TZ sets the local time zone of the process on Linux and macOS.
+    private static T InTimeZone<T>(string timeZone, Func<T> action)
+    {
+        string? previous = Environment.GetEnvironmentVariable("TZ");
+        Environment.SetEnvironmentVariable("TZ", timeZone);
+        TimeZoneInfo.ClearCachedData();
+
+        try
+        {
+            return action();
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("TZ", previous);
+            TimeZoneInfo.ClearCachedData();
         }
     }
 }

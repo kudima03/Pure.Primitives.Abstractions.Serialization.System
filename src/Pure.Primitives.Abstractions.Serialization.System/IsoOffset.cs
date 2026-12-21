@@ -15,7 +15,7 @@ internal sealed record IsoOffset
         _value = new Lazy<TimeSpan>(() =>
             text switch
             {
-                "" or "Z" => TimeSpan.Zero,
+                "" or "Z" or "z" => TimeSpan.Zero,
                 ['+', .. string ahead] => new IsoClock(ahead, Full, WithoutMinutes).Value,
                 ['-', .. string behind] => -new IsoClock(
                     behind,

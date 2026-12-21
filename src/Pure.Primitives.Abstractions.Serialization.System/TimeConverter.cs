@@ -12,7 +12,7 @@ public sealed class TimeConverter : JsonConverter<ITime>
         JsonSerializerOptions options
     )
     {
-        return new IsoTime(reader.GetString()!).Value;
+        return new IsoUtcTime(reader.GetString()!).Value;
     }
 
     public override void Write(
@@ -21,6 +21,6 @@ public sealed class TimeConverter : JsonConverter<ITime>
         JsonSerializerOptions options
     )
     {
-        writer.WriteStringValue(new IsoTime(value).Text);
+        writer.WriteStringValue(new IsoUtcTime(value).Text);
     }
 }

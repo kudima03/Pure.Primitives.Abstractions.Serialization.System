@@ -29,7 +29,7 @@
 | `DecimalConverter` | `INumber<decimal>` | JSON number |
 | `GuidConverter` | `IGuid` | JSON string (UUID format) |
 | `DateConverter` | `IDate` | JSON string, `yyyy-MM-dd` |
-| `TimeConverter` | `ITime` | JSON string, `HH:mm:ss[.fraction]` |
+| `TimeConverter` | `ITime` | JSON string, `HH:mm:ss[.fraction]Z` |
 | `DateTimeConverter` | `IDateTime` | JSON string, `yyyy-MM-ddTHH:mm:ss[.fraction]Z` |
 | `DayOfWeekConverter` | `IDayOfWeek` | JSON string: `"Monday"`, `"Tuesday"`, `"Wednesday"`, `"Thursday"`, `"Friday"`, `"Saturday"` or `"Sunday"` |
 
@@ -41,9 +41,9 @@ The text never depends on the culture or the time zone of the process.
 
 - **`IDateTime` is a UTC instant.** It is always written with `Z`. On read, an offset is converted to UTC (`2026-07-22T10:00:00+03:00` becomes `2026-07-22T07:00:00Z`), and a value without an offset is taken as UTC. The time part is required. A conversion that leaves the range 0001-01-01 to 9999-12-31 is rejected.
 - **`IDate`** is a date only. A value with a time part is rejected.
-- **`ITime`** has no offset. `Z` and offsets are rejected, because a time without a date cannot be converted.
+- **`ITime` is a UTC time of day.** It is always written with `Z`, like `format: time` (RFC 3339 `full-time`) in OpenAPI: `13:45:30Z`, `13:45:30.5Z`, `00:00:00.000000001Z`. On read, `Z` or `z` means UTC, an offset is converted to UTC around midnight (`01:30+03:00` becomes `22:30:00Z`, `23:00-02:00` becomes `01:00:00Z`), and a value without an offset is taken as UTC.
 - **The fraction** has 1 to 9 digits, so nanoseconds survive a round trip. It is written only when it is not zero, without trailing zeros. More than 9 digits are rejected.
-- Seconds may be omitted on read: `10:30` is `10:30:00`.
+- Seconds may be omitted on read: `10:30` is `10:30:00`, and `10:30Z` is `10:30:00Z`.
 
 ### Number handling
 

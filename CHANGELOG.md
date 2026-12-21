@@ -14,7 +14,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - **Breaking:** `IDateTime` is now a UTC instant, written as `yyyy-MM-ddTHH:mm:ss[.fraction]Z`. On read, an offset is converted to UTC instead of the server's time zone, and a value without an offset is taken as UTC. A value without a time part is rejected.
 - **Breaking:** `IDate` is now written and read as `yyyy-MM-dd` only. A value with a time part is rejected.
-- **Breaking:** `ITime` is now written as `HH:mm:ss[.fraction]`. On read, hours, minutes and seconds need two digits each, seconds may be omitted, and `24:00`, AM/PM and offsets are rejected.
+- **Breaking:** `ITime` is now written as `HH:mm:ss[.fraction]Z`, a UTC time of day, so it matches `format: time` (RFC 3339 `full-time`) in the OpenAPI document of `Pure.Primitives.Abstractions.OpenAPI.Schema`. Text without `Z` is still read, as UTC. On read, `Z` and `z` mean UTC and an offset is converted to UTC around midnight (`01:30+03:00` becomes `22:30:00Z`).
+- **Breaking:** on read, hours, minutes and seconds of an `ITime` need two digits each, seconds may be omitted, and `24:00` and AM/PM are rejected.
 - **Breaking:** more than 9 fraction digits in a time are rejected instead of being rounded or cut off.
 - Updated the `Pure.Primitives` dependency from 3.8.0 to 4.1.0.
 
