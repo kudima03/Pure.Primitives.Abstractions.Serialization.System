@@ -7,18 +7,26 @@ namespace Pure.Primitives.Abstractions.Serialization.System;
 
 public sealed class FloatConverter : JsonConverter<Number.INumber<float>>
 {
+    public override bool CanConvert(Type typeToConvert)
+    {
+        return typeof(Number.INumber<float>).IsAssignableFrom(typeToConvert);
+    }
+
     public override Number.INumber<float> Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
         JsonSerializerOptions options
     )
     {
-        return new Float(
-            new QuotedNumber<float>(options.NumberHandling).Read(
-                ref reader,
-                Utf8Parser.TryParse
-            ) ?? reader.GetSingle()
-        );
+        return new RequestedValue<Number.INumber<float>>(
+            typeToConvert,
+            new Float(
+                new QuotedNumber<float>(options.NumberHandling).Read(
+                    ref reader,
+                    Utf8Parser.TryParse
+                ) ?? reader.GetSingle()
+            )
+        ).Value;
     }
 
     public override void Write(

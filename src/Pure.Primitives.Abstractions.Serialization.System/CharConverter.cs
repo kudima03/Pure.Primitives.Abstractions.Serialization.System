@@ -6,6 +6,11 @@ namespace Pure.Primitives.Abstractions.Serialization.System;
 
 public sealed class CharConverter : JsonConverter<IChar>
 {
+    public override bool CanConvert(Type typeToConvert)
+    {
+        return typeof(IChar).IsAssignableFrom(typeToConvert);
+    }
+
     public override IChar Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
@@ -13,9 +18,12 @@ public sealed class CharConverter : JsonConverter<IChar>
     )
     {
         string str = reader.GetString() ?? throw new JsonException();
-        return str.Length != 1
-            ? throw new JsonException()
-            : new Primitives.Char.Char(str.First());
+        return new RequestedValue<IChar>(
+            typeToConvert,
+            str.Length != 1
+                ? throw new JsonException()
+                : new Primitives.Char.Char(str.First())
+        ).Value;
     }
 
     public override void Write(

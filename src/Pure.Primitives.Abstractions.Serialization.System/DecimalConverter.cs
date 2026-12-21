@@ -7,18 +7,26 @@ namespace Pure.Primitives.Abstractions.Serialization.System;
 
 public sealed class DecimalConverter : JsonConverter<Number.INumber<decimal>>
 {
+    public override bool CanConvert(Type typeToConvert)
+    {
+        return typeof(Number.INumber<decimal>).IsAssignableFrom(typeToConvert);
+    }
+
     public override Number.INumber<decimal> Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
         JsonSerializerOptions options
     )
     {
-        return new Decimal(
-            new QuotedNumber<decimal>(options.NumberHandling).Read(
-                ref reader,
-                Utf8Parser.TryParse
-            ) ?? reader.GetDecimal()
-        );
+        return new RequestedValue<Number.INumber<decimal>>(
+            typeToConvert,
+            new Decimal(
+                new QuotedNumber<decimal>(options.NumberHandling).Read(
+                    ref reader,
+                    Utf8Parser.TryParse
+                ) ?? reader.GetDecimal()
+            )
+        ).Value;
     }
 
     public override void Write(

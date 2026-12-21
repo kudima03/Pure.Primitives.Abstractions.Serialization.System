@@ -7,18 +7,26 @@ namespace Pure.Primitives.Abstractions.Serialization.System;
 
 public sealed class LongConverter : JsonConverter<Number.INumber<long>>
 {
+    public override bool CanConvert(Type typeToConvert)
+    {
+        return typeof(Number.INumber<long>).IsAssignableFrom(typeToConvert);
+    }
+
     public override Number.INumber<long> Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
         JsonSerializerOptions options
     )
     {
-        return new Long(
-            new QuotedNumber<long>(options.NumberHandling).Read(
-                ref reader,
-                Utf8Parser.TryParse
-            ) ?? reader.GetInt64()
-        );
+        return new RequestedValue<Number.INumber<long>>(
+            typeToConvert,
+            new Long(
+                new QuotedNumber<long>(options.NumberHandling).Read(
+                    ref reader,
+                    Utf8Parser.TryParse
+                ) ?? reader.GetInt64()
+            )
+        ).Value;
     }
 
     public override void Write(
