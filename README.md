@@ -35,6 +35,12 @@
 
 A value that does not match its representation gives a `JsonException`.
 
+### Concrete types
+
+Each converter takes every type that implements its interface, so a value is written the same way whether it is declared as the interface, as its concrete type (`True`, `Int`, `Date`, `EmptyString`, ...) or as `object`. This matters for ASP.NET, which writes the runtime type of a response, and for lists and properties of a concrete type. `IDateTime` extends `IDate` and `ITime`, so a type that implements `IDateTime` (`DateTime`, `CurrentDateTime`, ...) is written by `DateTimeConverter` only.
+
+On read, a converter creates its own implementation: `Int` for `INumber<int>`, `Date`, `Time`, `DateTime`, `String`, `Char`, `Guid`, `True` or `False`, and `Monday` to `Sunday`. A value can be read as the interface or as the type that is created; reading as another implementation, such as `MaxInt`, `CurrentDate` or `True` for `false`, throws `NotSupportedException`.
+
 ### Date and time
 
 The text never depends on the culture or the time zone of the process.

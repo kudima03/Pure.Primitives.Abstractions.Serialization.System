@@ -15,6 +15,9 @@
     <ProjectReference Include="..\..\Pure.Primitives.Abstractions.Serialization.System\Pure.Primitives.Abstractions.Serialization.System.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="DeclaredTypes.golden" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 </Project>

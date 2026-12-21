@@ -26,6 +26,11 @@ internal sealed record Json
         return JsonSerializer.Serialize(value, _options);
     }
 
+    public string Text(object value, Type type)
+    {
+        return JsonSerializer.Serialize(value, type, _options);
+    }
+
     public string Text<T>(T value, string culture)
     {
         return InCulture(culture, () => Text(value));
@@ -34,6 +39,11 @@ internal sealed record Json
     public T Value<T>(string json)
     {
         return JsonSerializer.Deserialize<T>(json, _options)!;
+    }
+
+    public object Value(string json, Type type)
+    {
+        return JsonSerializer.Deserialize(json, type, _options)!;
     }
 
     public T Value<T>(string json, string culture)

@@ -6,18 +6,23 @@ namespace Pure.Primitives.Abstractions.Serialization.System;
 
 public sealed class GuidConverter : JsonConverter<IGuid>
 {
+    public override bool CanConvert(Type typeToConvert)
+    {
+        return typeof(IGuid).IsAssignableFrom(typeToConvert);
+    }
+
     public override IGuid Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
         JsonSerializerOptions options
     )
     {
-        return global::System.Guid.TryParse(
-            reader.GetString(),
-            out global::System.Guid guid
-        )
-            ? new Primitives.Guid.Guid(guid)
-            : throw new JsonException();
+        return new RequestedValue<IGuid>(
+            typeToConvert,
+            global::System.Guid.TryParse(reader.GetString(), out global::System.Guid guid)
+                ? new Primitives.Guid.Guid(guid)
+                : throw new JsonException()
+        ).Value;
     }
 
     public override void Write(
