@@ -1,0 +1,196 @@
+default true true true
+default false false false
+default char "a" "a"
+default char-quote "\u0022" "\u0022"
+default char-cyrillic "\u0436" "\u0436"
+default string "text" "text"
+default string-escaped "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n" "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n"
+default int -42 -42
+default long 9223372036854775807 9223372036854775807
+default short -32768 -32768
+default uint 4294967295 4294967295
+default ulong 18446744073709551615 18446744073709551615
+default ushort 7 7
+default float 1.5E+30 1.5E+30
+default float-nan throws ArgumentException
+default double 0.1 0.1
+default double-infinity throws ArgumentException
+default decimal 1.10 1.10
+default guid "0f8fad5b-d9cb-469f-a165-70867728950e" "0f8fad5b-d9cb-469f-a165-70867728950e"
+default date "2026-07-02" "2026-07-02"
+default time "21:05:07.001002003Z" "21:05:07.001002003Z"
+default time-whole "00:00:00Z" "00:00:00Z"
+default date-time "2026-07-02T21:05:07.001Z" "2026-07-02T21:05:07.001Z"
+default monday "Monday" "Monday"
+default sunday "Sunday" "Sunday"
+default list [1,2] [1,2]
+default dictionary {"Key":true} {"Key":true}
+default dto {"Flag":false,"Count":3,"Name":"name","Missing":null,"At":"2026-01-01T00:00:00Z","Days":["Tuesday","Saturday"]} {"Flag":false,"Count":3,"Name":"name","Missing":null,"At":"2026-01-01T00:00:00Z","Days":["Tuesday","Saturday"]}
+web true true true
+web false false false
+web char "a" "a"
+web char-quote "\u0022" "\u0022"
+web char-cyrillic "\u0436" "\u0436"
+web string "text" "text"
+web string-escaped "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n" "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n"
+web int -42 -42
+web long 9223372036854775807 9223372036854775807
+web short -32768 -32768
+web uint 4294967295 4294967295
+web ulong 18446744073709551615 18446744073709551615
+web ushort 7 7
+web float 1.5E+30 1.5E+30
+web float-nan throws ArgumentException
+web double 0.1 0.1
+web double-infinity throws ArgumentException
+web decimal 1.10 1.10
+web guid "0f8fad5b-d9cb-469f-a165-70867728950e" "0f8fad5b-d9cb-469f-a165-70867728950e"
+web date "2026-07-02" "2026-07-02"
+web time "21:05:07.001002003Z" "21:05:07.001002003Z"
+web time-whole "00:00:00Z" "00:00:00Z"
+web date-time "2026-07-02T21:05:07.001Z" "2026-07-02T21:05:07.001Z"
+web monday "Monday" "Monday"
+web sunday "Sunday" "Sunday"
+web list [1,2] [1,2]
+web dictionary {"Key":true} {"Key":true}
+web dto {"flag":false,"count":3,"name":"name","missing":null,"at":"2026-01-01T00:00:00Z","days":["Tuesday","Saturday"]} {"flag":false,"count":3,"name":"name","missing":null,"at":"2026-01-01T00:00:00Z","days":["Tuesday","Saturday"]}
+indented true true true
+indented false false false
+indented char "a" "a"
+indented char-quote "\u0022" "\u0022"
+indented char-cyrillic "\u0436" "\u0436"
+indented string "text" "text"
+indented string-escaped "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n" "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n"
+indented int -42 -42
+indented long 9223372036854775807 9223372036854775807
+indented short -32768 -32768
+indented uint 4294967295 4294967295
+indented ulong 18446744073709551615 18446744073709551615
+indented ushort 7 7
+indented float 1.5E+30 1.5E+30
+indented float-nan throws ArgumentException
+indented double 0.1 0.1
+indented double-infinity throws ArgumentException
+indented decimal 1.10 1.10
+indented guid "0f8fad5b-d9cb-469f-a165-70867728950e" "0f8fad5b-d9cb-469f-a165-70867728950e"
+indented date "2026-07-02" "2026-07-02"
+indented time "21:05:07.001002003Z" "21:05:07.001002003Z"
+indented time-whole "00:00:00Z" "00:00:00Z"
+indented date-time "2026-07-02T21:05:07.001Z" "2026-07-02T21:05:07.001Z"
+indented monday "Monday" "Monday"
+indented sunday "Sunday" "Sunday"
+indented list [\n  1,\n  2\n] [\n  1,\n  2\n]
+indented dictionary {\n  "Key": true\n} {\n  "Key": true\n}
+indented dto {\n  "Flag": false,\n  "Count": 3,\n  "Name": "name",\n  "Missing": null,\n  "At": "2026-01-01T00:00:00Z",\n  "Days": [\n    "Tuesday",\n    "Saturday"\n  ]\n} {\n  "Flag": false,\n  "Count": 3,\n  "Name": "name",\n  "Missing": null,\n  "At": "2026-01-01T00:00:00Z",\n  "Days": [\n    "Tuesday",\n    "Saturday"\n  ]\n}
+relaxed true true true
+relaxed false false false
+relaxed char "a" "a"
+relaxed char-quote "\"" "\""
+relaxed char-cyrillic "ж" "ж"
+relaxed string "text" "text"
+relaxed string-escaped "<a href=\"x\">&é\uD83D\uDE00\n" "<a href=\"x\">&é\uD83D\uDE00\n"
+relaxed int -42 -42
+relaxed long 9223372036854775807 9223372036854775807
+relaxed short -32768 -32768
+relaxed uint 4294967295 4294967295
+relaxed ulong 18446744073709551615 18446744073709551615
+relaxed ushort 7 7
+relaxed float 1.5E+30 1.5E+30
+relaxed float-nan throws ArgumentException
+relaxed double 0.1 0.1
+relaxed double-infinity throws ArgumentException
+relaxed decimal 1.10 1.10
+relaxed guid "0f8fad5b-d9cb-469f-a165-70867728950e" "0f8fad5b-d9cb-469f-a165-70867728950e"
+relaxed date "2026-07-02" "2026-07-02"
+relaxed time "21:05:07.001002003Z" "21:05:07.001002003Z"
+relaxed time-whole "00:00:00Z" "00:00:00Z"
+relaxed date-time "2026-07-02T21:05:07.001Z" "2026-07-02T21:05:07.001Z"
+relaxed monday "Monday" "Monday"
+relaxed sunday "Sunday" "Sunday"
+relaxed list [1,2] [1,2]
+relaxed dictionary {"Key":true} {"Key":true}
+relaxed dto {"Flag":false,"Count":3,"Name":"name","Missing":null,"At":"2026-01-01T00:00:00Z","Days":["Tuesday","Saturday"]} {"Flag":false,"Count":3,"Name":"name","Missing":null,"At":"2026-01-01T00:00:00Z","Days":["Tuesday","Saturday"]}
+snake-ignore-null true true true
+snake-ignore-null false false false
+snake-ignore-null char "a" "a"
+snake-ignore-null char-quote "\u0022" "\u0022"
+snake-ignore-null char-cyrillic "\u0436" "\u0436"
+snake-ignore-null string "text" "text"
+snake-ignore-null string-escaped "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n" "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n"
+snake-ignore-null int -42 -42
+snake-ignore-null long 9223372036854775807 9223372036854775807
+snake-ignore-null short -32768 -32768
+snake-ignore-null uint 4294967295 4294967295
+snake-ignore-null ulong 18446744073709551615 18446744073709551615
+snake-ignore-null ushort 7 7
+snake-ignore-null float 1.5E+30 1.5E+30
+snake-ignore-null float-nan throws ArgumentException
+snake-ignore-null double 0.1 0.1
+snake-ignore-null double-infinity throws ArgumentException
+snake-ignore-null decimal 1.10 1.10
+snake-ignore-null guid "0f8fad5b-d9cb-469f-a165-70867728950e" "0f8fad5b-d9cb-469f-a165-70867728950e"
+snake-ignore-null date "2026-07-02" "2026-07-02"
+snake-ignore-null time "21:05:07.001002003Z" "21:05:07.001002003Z"
+snake-ignore-null time-whole "00:00:00Z" "00:00:00Z"
+snake-ignore-null date-time "2026-07-02T21:05:07.001Z" "2026-07-02T21:05:07.001Z"
+snake-ignore-null monday "Monday" "Monday"
+snake-ignore-null sunday "Sunday" "Sunday"
+snake-ignore-null list [1,2] [1,2]
+snake-ignore-null dictionary {"Key":true} {"Key":true}
+snake-ignore-null dto {"flag":false,"count":3,"name":"name","at":"2026-01-01T00:00:00Z","days":["Tuesday","Saturday"]} {"flag":false,"count":3,"name":"name","at":"2026-01-01T00:00:00Z","days":["Tuesday","Saturday"]}
+as-string true true true
+as-string false false false
+as-string char "a" "a"
+as-string char-quote "\u0022" "\u0022"
+as-string char-cyrillic "\u0436" "\u0436"
+as-string string "text" "text"
+as-string string-escaped "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n" "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n"
+as-string int "-42" throws JsonException
+as-string long "9223372036854775807" throws JsonException
+as-string short "-32768" throws JsonException
+as-string uint "4294967295" throws JsonException
+as-string ulong "18446744073709551615" throws JsonException
+as-string ushort "7" throws JsonException
+as-string float "1.5E+30" throws JsonException
+as-string float-nan "NaN" throws JsonException
+as-string double "0.1" throws JsonException
+as-string double-infinity "-Infinity" throws JsonException
+as-string decimal "1.10" throws JsonException
+as-string guid "0f8fad5b-d9cb-469f-a165-70867728950e" "0f8fad5b-d9cb-469f-a165-70867728950e"
+as-string date "2026-07-02" "2026-07-02"
+as-string time "21:05:07.001002003Z" "21:05:07.001002003Z"
+as-string time-whole "00:00:00Z" "00:00:00Z"
+as-string date-time "2026-07-02T21:05:07.001Z" "2026-07-02T21:05:07.001Z"
+as-string monday "Monday" "Monday"
+as-string sunday "Sunday" "Sunday"
+as-string list ["1","2"] throws JsonException
+as-string dictionary {"Key":true} {"Key":true}
+as-string dto {"Flag":false,"Count":"3","Name":"name","Missing":null,"At":"2026-01-01T00:00:00Z","Days":["Tuesday","Saturday"]} throws JsonException
+all-number-handling true true true
+all-number-handling false false false
+all-number-handling char "a" "a"
+all-number-handling char-quote "\u0022" "\u0022"
+all-number-handling char-cyrillic "\u0436" "\u0436"
+all-number-handling string "text" "text"
+all-number-handling string-escaped "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n" "\u003Ca href=\u0022x\u0022\u003E\u0026\u00E9\uD83D\uDE00\n"
+all-number-handling int "-42" "-42"
+all-number-handling long "9223372036854775807" "9223372036854775807"
+all-number-handling short "-32768" "-32768"
+all-number-handling uint "4294967295" "4294967295"
+all-number-handling ulong "18446744073709551615" "18446744073709551615"
+all-number-handling ushort "7" "7"
+all-number-handling float "1.5E+30" "1.5E+30"
+all-number-handling float-nan "NaN" "NaN"
+all-number-handling double "0.1" "0.1"
+all-number-handling double-infinity "-Infinity" "-Infinity"
+all-number-handling decimal "1.10" "1.10"
+all-number-handling guid "0f8fad5b-d9cb-469f-a165-70867728950e" "0f8fad5b-d9cb-469f-a165-70867728950e"
+all-number-handling date "2026-07-02" "2026-07-02"
+all-number-handling time "21:05:07.001002003Z" "21:05:07.001002003Z"
+all-number-handling time-whole "00:00:00Z" "00:00:00Z"
+all-number-handling date-time "2026-07-02T21:05:07.001Z" "2026-07-02T21:05:07.001Z"
+all-number-handling monday "Monday" "Monday"
+all-number-handling sunday "Sunday" "Sunday"
+all-number-handling list ["1","2"] ["1","2"]
+all-number-handling dictionary {"Key":true} {"Key":true}
+all-number-handling dto {"Flag":false,"Count":"3","Name":"name","Missing":null,"At":"2026-01-01T00:00:00Z","Days":["Tuesday","Saturday"]} {"Flag":false,"Count":"3","Name":"name","Missing":null,"At":"2026-01-01T00:00:00Z","Days":["Tuesday","Saturday"]}
