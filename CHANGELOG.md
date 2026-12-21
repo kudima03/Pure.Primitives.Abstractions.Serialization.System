@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [Unreleased]
+## [0.1.0-preview.2.0.0] — 2026-12-21
 
 ### Changed
 - **Breaking:** a primitive written as its concrete type (`True`, `Int`, `Date`, ...) or as `object` is now written like its interface. Before, `System.Text.Json` skipped the converters for these types and wrote the record's properties instead: `true` became `{"BoolValue":true}`, `5` became `{"NumberValue":5}`, `"2026-07-02"` became `{"Day":2,"Month":7,"Year":2026}` and `"hi"` became `["h","i"]`. This happened for a top-level value, a list or property of a concrete type or of `object`, and ASP.NET responses. A type that implements `IDateTime` (`DateTime`, `CurrentDateTime`, ...) is written by `DateTimeConverter`, never as a date or a time. A value declared as the interface is written byte for byte as before.
