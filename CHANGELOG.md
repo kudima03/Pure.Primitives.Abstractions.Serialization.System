@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [Unreleased]
+## [0.1.0-preview.1.0.0] — 2026-12-21
 
 ### Added
 - All numeric converters now follow `JsonSerializerOptions.NumberHandling` (`AllowReadingFromString`, `WriteAsString` and `AllowNamedFloatingPointLiterals`) like the built-in converters. The strict default is unchanged. `JsonSerializerDefaults.Web` allows reading from strings, so with these options `"42"` is now accepted for `INumber<int>`.
